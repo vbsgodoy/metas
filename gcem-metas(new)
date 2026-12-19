@@ -1,2 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCEM de Metas 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Bricolage+Grotesque:wght@800&family=Unbounded:wght@700&family=Archivo+Black&family=Sora:wght@700&family=Instrument+Serif&family=Inter:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Direção: cartão limpo, fundo claro liso, tipografia larga e pesada, bloco de cor vivo. */
+:root{--bg:#f2f4f0;--ink:#0c1713;--mute:#5d6e66;--panel:#e2e8e4;--mint:#22d49c;--green:#0f8a60;--line:#d3dbd6;--disp:'Syne',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;color-scheme:light}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.5;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 80px}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin:0 0 12px;font-weight:700}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(40px,9vw,88px);line-height:.98;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--green)}
+.lede{max-width:56ch;color:var(--mute);margin:0 0 30px;font-size:17px}
+.stage{display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.stage{grid-template-columns:minmax(0,1fr) 330px;gap:48px;align-items:start}}
+.live{order:-1;display:flex;gap:16px;align-items:center}
+@media(min-width:880px){.live{order:0;position:sticky;top:20px;flex-direction:column;align-items:stretch}}
+.cover{flex:none;width:104px;aspect-ratio:1240/1754;border-radius:10px;box-shadow:0 18px 44px rgba(12,23,19,.22);background:#fff;overflow:hidden}
+@media(min-width:880px){.cover{width:100%}}
+.cover canvas{width:100%;height:100%;display:block}
+.aura{min-width:0;font-size:13px;color:var(--mute)}
+.aura strong{display:block;color:var(--ink);font-family:var(--disp);font-size:20px;font-weight:800;line-height:1.2}
+.sw{display:flex;gap:6px;margin:8px 0}
+.sw i{width:24px;height:24px;border-radius:8px;border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--panel);border-radius:10px;padding:3px 10px;color:var(--ink);font-size:12px;font-weight:500}
+.panel{min-width:0}
+.prog{display:flex;gap:6px;margin:0 0 26px}
+.prog b{flex:1;height:6px;border-radius:6px;background:var(--panel);transition:background .3s}
+.prog b.on{background:var(--mint)}
+.tag{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;background:var(--panel);color:var(--mute);padding:5px 12px;border-radius:10px;margin-bottom:12px}
+h2{font-family:var(--disp);font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1;letter-spacing:-.01em;margin:0 0 10px}
+.hint{color:var(--mute);margin:0 0 20px;max-width:58ch}
+label.f{display:block;font-size:13px;color:var(--mute);margin:18px 0 6px;font-weight:500}
+label.f small{font-weight:400}
+.row{display:flex;gap:8px;margin:0 0 10px}
+input[type=text]{width:100%;min-width:0;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:15px 18px;font-size:17px}
+input[type=text]::placeholder{color:#9aa8a1}
+input[type=text]:focus{border-color:var(--green);outline:none}
+.x{flex:none;width:50px;border:1.5px solid var(--line);background:#fff;border-radius:18px;color:var(--mute);cursor:pointer}
+.x:hover{color:var(--ink);border-color:var(--ink)}
+.add{background:none;border:1.5px dashed #b8c4bd;color:var(--green);border-radius:18px;padding:12px 18px;cursor:pointer;margin-top:2px;font-weight:700}
+.add:hover{border-color:var(--green)}
+.add[disabled]{opacity:.4;cursor:default}
+.two{display:grid;gap:26px}
+@media(min-width:620px){.two{grid-template-columns:1fr 1fr}}
+.two h3{margin:0 0 8px;font-size:15px;color:var(--ink);font-weight:700}
+.sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sug button{background:var(--panel);border:0;border-radius:12px;padding:8px 14px;color:var(--ink);cursor:pointer;font-size:14px;font-weight:500}
+.sug button:hover{background:var(--mint)}
+.err{color:#c4361d;min-height:1.4em;margin:12px 0 0;font-size:14px}
+.nav{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--ink);background:none;border-radius:18px;padding:14px 26px;cursor:pointer;font-weight:700}
+.btn:hover{background:var(--panel)}
+.btn.p{background:var(--mint);color:#06201a;border-color:var(--mint)}
+.btn.p:hover{filter:brightness(1.06);background:var(--mint)}
+.pages{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;margin:18px 0}
+.pages figure{margin:0;flex:none;width:min(62vw,250px);scroll-snap-align:start}
+.pages img{width:100%;display:block;border-radius:10px;box-shadow:0 12px 30px rgba(12,23,19,.2)}
+.pages figcaption{font-size:12px;color:var(--mute);margin-top:6px}
+.note{font-size:14px;color:var(--mute);max-width:60ch}
+.busy{display:flex;align-items:center;gap:12px;color:var(--mute);padding:30px 0}
+.busy i{width:18px;height:18px;border-radius:50%;border:3px solid var(--panel);border-top-color:var(--green);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+footer{margin-top:60px;font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">GCEM · Grupo, Comunhão, Edificação e Multiplicação</p>
+    <h1>GCEM de Metas <em>2027</em></h1>
+    <p class="lede">Escreva a visão e torne-a bem legível. Responda em quatro passos e receba um PDF que só existe para você: as cores, a arte e a Palavra mudam com o que você escrever.</p>
+  </header>
 
-gcem-metas(new)
+  <div class="stage">
+    <section class="panel" aria-live="polite">
+      <div class="prog" id="prog"><b></b><b></b><b></b><b></b><b></b></div>
+
+      <div class="step" data-s="0">
+        <span class="tag">Começo</span>
+        <h2>Quem está escrevendo?</h2>
+        <p class="hint">O nome vai na capa e no compromisso final. A capa ao lado já começa a mudar quando você digita.</p>
+        <label class="f" for="name">Seu nome</label>
+        <input type="text" id="name" maxlength="38" autocomplete="given-name" placeholder="Ex.: Vitor Godoy">
+        <p class="err" id="err0"></p>
+        <div class="nav"><button class="btn p" data-go="1">Começar</button></div>
+      </div>
+
+      <div class="step" data-s="1" hidden>
+        <span class="tag">Profético</span>
+        <h2>Visão</h2>
+        <p class="hint">O que você enxerga para 2027 ligado ao Reino de Deus: pessoas, ministério, liderança. Escreva com número sempre que puder, porque o que se mede se cumpre.</p>
+        <div id="list-visao"></div>
+        <p class="err" id="err1"></p>
+        <div class="nav"><button class="btn" data-go="0">Voltar</button><button class="btn p" data-go="2">Continuar</button></div>
+      </div>
+
+      <div class="step" data-s="2" hidden>
+        <span class="tag">Profético</span>
+        <h2>Sonhos</h2>
+        <p class="hint">Tudo o que você quer viver de forma pessoal: viagens, conquistas, família, saúde, estudos.</p>
+        <div id="list-sonhos"></div>
+        <p class="err" id="err2"></p>
+        <div class="nav"><button class="btn" data-go="1">Voltar</button><button class="btn p" data-go="3">Continuar</button></div>
+      </div>
+
+      <div class="step" data-s="3" hidden>
+        <span class="tag">Racional</span>
+        <h2>Paixão</h2>
+        <p class="hint">O que você precisa fazer, ou deixar de fazer, para alcançar tudo isso. Estudar mais, ler mais, ter mais foco.</p>
+        <div class="two">
+          <div><h3>Vou fazer mais</h3><div id="list-fazer"></div></div>
+          <div><h3>Vou deixar para trás</h3><div id="list-deixar"></div></div>
+        </div>
+        <label class="f" for="title">Título do seu ano <small>(aparece grande na capa)</small></label>
+        <input type="text" id="title" maxlength="48" placeholder="Deixe em branco para usar o título sugerido">
+        <div class="sug" id="sug" aria-label="Sugestões de título"></div>
+        <p class="err" id="err3"></p>
+        <div class="nav"><button class="btn" data-go="2">Voltar</button><button class="btn p" id="gen">Gerar meu PDF</button></div>
+      </div>
+
+      <div class="step" data-s="4" hidden>
+        <span class="tag">Pronto</span>
+        <h2 id="doneTitle">Seu GCEM</h2>
+        <div id="busy" class="busy"><i></i><span>Desenhando suas páginas…</span></div>
+        <div id="done" hidden>
+          <p class="hint" id="doneHint"></p>
+          <div class="pages" id="pages" tabindex="0" aria-label="Páginas do PDF"></div>
+          <div class="nav">
+            <button class="btn p" id="dl">Baixar PDF</button>
+            <button class="btn" id="remix">Remixar a arte</button>
+            <button class="btn" data-go="1">Editar respostas</button>
+          </div>
+          <p class="note" id="dlnote"></p>
+          <p class="note"><a id="openpdf" target="_blank" rel="noopener" download="GCEM-2027.pdf">Se o PDF não baixar, toque aqui para abrir em outra aba</a></p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="live" aria-label="Capa ao vivo">
+      <div class="cover"><canvas id="pv" width="372" height="526"></canvas></div>
+      <div class="aura">
+        <strong id="auraT">Sua capa nasce aqui</strong>
+        <div class="sw" id="sw"></div>
+        <div class="chips" id="chips"></div>
+      </div>
+    </aside>
+  </div>
+  <footer>GCEM · Nada fica salvo: tudo acontece no seu aparelho. Preencha uma vez e baixe o PDF.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+'use strict';
+const Y=2027, W=1240, H=1754;
+const $=s=>document.querySelector(s);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+/* ---------- estado ---------- */
+const LIM={visao:Infinity,sonhos:Infinity,fazer:Infinity,deixar:Infinity};
+const PH={
+  visao:['Levar minha mãe para a igreja','Trazer 5 amigos para o GCEM','Batizar 3 pessoas','Ser líder de célula'],
+  sonhos:['Viajar 3 vezes com minha família','Comprar meu carro','Terminar a faculdade','Conhecer Israel'],
+  fazer:['Estudar a Bíblia todo dia','Ler 12 livros','Mais foco no trabalho','Treinar 4x por semana'],
+  deixar:['Gastar tempo no celular','Procrastinar','Dormir tarde','Reclamar']
+};
+const S={name:'',title:'',visao:['','',''],sonhos:['','',''],fazer:['','',''],deixar:['','',''],salt:0};
+const save=()=>{};
+
+/* ---------- temas, fontes, versículos ---------- */
+const THEMES=[
+ {id:'fe',phrase:'fé em movimento',motif:'fe',fonts:[5,0,1],
+  stems:['deus','igreja','batiz','biblia','orar','oracao','jesus','discipul','lider','supervis','celula','evangel','culto','espirito','minist','servir','reino','salva','convert','ovelh','gcem','gc ','fe ','jejum','adora','louvor','pregar','missao','devocional','santo'],
+  verse:['Deleita-te também no Senhor, e te concederá os desejos do teu coração.','Salmo 37:4']},
+ {id:'familia',phrase:'raízes e frutos',motif:'familia',fonts:[1,5,0],
+  stems:['mae','pai ','filh','espos','marido','famil','casa ','irma','avo','casar','casamento','namor','bebe','sogr','neto','lar '],
+  verse:['Mas eu e a minha casa serviremos
